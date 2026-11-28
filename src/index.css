@@ -1,20 +1,13 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --color-ink: #12141a;
-  --color-panel: #1a1d26;
-  --color-line: #2b2f3b;
-  --color-text: #ecebe6;
-  --color-muted: #9b9eaa;
-  --color-accent: #8f9cff;
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  background-color: #fafafa;
+  color: #171717;
 }
 
-html,
-body {
-  background: var(--color-ink);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
+html.dark {
+  background-color: #0a0a0a;
+  color: #f5f5f5;
 }
