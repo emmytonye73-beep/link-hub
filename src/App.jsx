@@ -3,6 +3,7 @@ import { useState } from 'react'
 const profile = {
   name: 'Emmy',
   bio: 'Mechanical engineering student & freelancer — web development, technical writing, and simulation.',
+  image: '/profile.jpg',
 }
 
 const links = [
@@ -10,13 +11,6 @@ const links = [
   { label: 'GitHub', url: 'https://github.com/emmytonye73-beep', host: 'github.com' },
   { label: 'Email me', url: 'mailto:emmytonye73@gmail.com', host: 'emmytonye73@gmail.com' },
 ]
-
-const initials = profile.name
-  .split(' ')
-  .map((w) => w[0])
-  .join('')
-  .slice(0, 2)
-  .toUpperCase()
 
 export default function App() {
   const [dark, setDark] = useState(() =>
@@ -44,12 +38,11 @@ export default function App() {
 
       <div className="w-full max-w-md">
         <header className="mb-10 text-center">
-          <div
-            aria-hidden="true"
-            className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-neutral-300 bg-white text-2xl font-semibold tracking-wide dark:border-neutral-700 dark:bg-neutral-900"
-          >
-            {initials}
-          </div>
+          <img
+            src={profile.image}
+            alt={profile.name}
+            className="mx-auto mb-5 h-24 w-24 rounded-full border border-neutral-300 object-cover dark:border-neutral-700"
+          />
           <h1 className="text-2xl font-semibold tracking-tight">{profile.name}</h1>
           <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
             {profile.bio}
